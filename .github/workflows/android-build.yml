@@ -19,7 +19,9 @@ jobs:
           java-version: '17'
 
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
+        with:
+          packages: platform-tools
 
       - name: Setup Godot 4.3
         uses: lihop/setup-godot@v3
@@ -31,4 +33,3 @@ jobs:
         run: |
           find . -name project.godot
           find . -name '*.zip'
-          
