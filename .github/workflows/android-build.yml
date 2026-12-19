@@ -1,35 +1,24 @@
 
-name: VOID FIRE - Android Build
+name: VOID FIRE - Android APK
 
 on:
   workflow_dispatch:
 
 jobs:
-  prepare:
+  build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Download project
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
+      - name: Install unzip
+        run: sudo apt-get update && sudo apt-get install -y unzip
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v4
-        with:
-          packages: platform-tools
-
-      - name: Setup Godot 4.3
-        uses: lihop/setup-godot@v3
-        with:
-          version: 4.3-stable
-          export-templates: true
-
-      - name: Check project files
+      - name: Extract V12 project
         run: |
-          find . -name project.godot
-          find . -name '*.zip'
+          unzip -o VOID_AND_FIRE_SAGA_V12_EXPLORATION_POLISH.zip -d game
+
+      - name: Locate Godot project
+        run: |
+          find game -name project.godot
