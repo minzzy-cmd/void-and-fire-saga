@@ -12,13 +12,29 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install unzip
-        run: sudo apt-get update && sudo apt-get install -y unzip
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
 
-      - name: Extract V12 project
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: platform-tools
+
+      - name: Setup Godot 4.3
+        uses: lihop/setup-godot@v3
+        with:
+          version: 4.3-stable
+          export-templates: true
+
+      - name: Extract game
         run: |
+          sudo apt-get update
+          sudo apt-get install -y unzip
           unzip -o VOID_AND_FIRE_SAGA_V12_EXPLORATION_POLISH.zip -d game
 
-      - name: Locate Godot project
+      - name: Find project
         run: |
           find game -name project.godot
