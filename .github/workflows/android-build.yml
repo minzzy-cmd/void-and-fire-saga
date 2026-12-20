@@ -18,12 +18,12 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-            - name: Setup Android SDK
+      - name: Setup Android SDK
         uses: android-actions/setup-android@v4
 
       - name: Install Android packages
         run: |
-          sdkmanager "platforms;android-34" "build-tools;34.0.0" "ndk;23.2.8568313" "cmake;3.10.2.4988404"
+          sdkmanager --install "platforms;android-34" "build-tools;34.0.0" "ndk;23.2.8568313" "cmake;3.10.2.4988404"
 
       - name: Setup Godot 4.3
         uses: lihop/setup-godot@v3
@@ -38,12 +38,13 @@ jobs:
           unzip -o VOID_AND_FIRE_SAGA_V12_EXPLORATION_POLISH.zip -d game
 
       - name: Create Android export preset
+        shell: bash
         run: |
           PROJECT_DIR="$(dirname "$(find game -name project.godot -print -quit)")"
-          test -n "$PROJECT_DIR"
+          test -f "$PROJECT_DIR/project.godot"
+
           cat > "$PROJECT_DIR/export_presets.cfg" <<'EOF'
           [preset.0]
-
           name="Android"
           platform="Android"
           runnable=true
@@ -54,7 +55,6 @@ jobs:
           script_export_mode=2
 
           [preset.0.options]
-
           custom_template/debug=""
           custom_template/release=""
           gradle_build/use_gradle_build=false
